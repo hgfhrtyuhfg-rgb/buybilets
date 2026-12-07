@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    background: linear-gradient(to bottom, #0099FF, #fdfdfe);
+    margin: 0;
+    min-height: 100vh; 
+}
+
+h1 {
+    text-align: center;
+    color: #fdfdfe;
+    padding-top: 100px;
+    font-size: 100px;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+h2 {
+    text-align: center; 
+    color: #fdfdfe;
+    font-size: 100px;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+h3 {
+    text-align: center;
+    color: #fdfdfe;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+.ssssss {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+    color: white;
+    background-color: #f72103;
+    border-radius: 7px;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+}
+
+.S4S {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 114px;
+    padding: 12px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+}
+
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin: 40px auto 20px; 
+    width: 100%;
+    margin-top: -731px;
+}
+
+.footer-links p {
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: rgb(0, 171, 250);
+    margin: 15% auto;
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 20px;    
+}
+
+
+.tickets-container {
+    display: flex;
+    gap: 0px auto;
+    justify-content: center;
+    margin: 92px auto 0; 
+    padding: 20px;
+    max-width: 1200px;
+}
+
+
+.ticket {
+  width: 250px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  color: #000;
+  --cut: 12px;
+  --seam: 78px;
+  -webkit-mask:
+    radial-gradient(circle var(--cut) at 0 var(--seam), transparent 99%, #000 100%) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--cut) at 100% var(--seam), transparent 99%, #000 100%) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--cut) at 0 var(--seam), transparent 99%, #000 100%) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--cut) at 100% var(--seam), transparent 99%, #000 100%) right / 51% 100% no-repeat;
+}
+
+.ticket-top, .ticket-bottom {
+  padding: 16px 18px;
+}
+
+.ticket-top {
+  border-bottom: 1px dashed #d5d5d5;
+}
+
+.from {
+  display: block;
+  font-size: 16px;
+}
+
+.to {
+  display: block;
+  margin-top: 2px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.date {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #888;
+}
+
+.old {
+  font-size: 16px;
+  color: #888;
+  text-decoration: line-through;
+}
+
+.price {
+  display: block;
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.closs {
+    margin: 2px 20px ;
+    padding: 3px;
+    border-radius: 7px;
+    width: 44%;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.modal-input {
+    border-radius: 8px;
+    margin: 7px;
+    width: 72%;
+    padding: 4px;
+    border: none;
+    outline: none;
+}
+
+
+@media (max-width: 800px) {
+    h1, h2 { 
+        font-size: 40px !important; 
+    }
+    
+    .tickets-container {
+        flex-direction: column !important;
+        align-items: center !important;
+        margin: 20px auto !important; 
+    }
+    
+    .ticket {
+        width: 90% !important;
+        margin: 10px auto !important;
+    }
+    
+    .footer-links {
+        position: absolute !important; 
+        margin-top: 20px !important; 
+        display: flex !important;
+        margin-bottom: 20px !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+         flex-direction: row; 
+    flex-wrap: wrap;    
+    gap: 15px;           
+    }
+}
+</style>
+</head>
+<body>
+
+  <button class="S4S" id="loginBtn" onclick="openLoginModal()">ВОЙТИ</button>
+
+    <h1>ПОЙМАЙ БИЛЕТ,</h1>
+    <h2>ПОКА ОН НЕ ПОДОРОЖАЛ</h2>
+    <h3>следим за ценами на 700+ направлений и пишем вам в ту минуту, когда пора покупать</h3>
+    <button class="ssssss">ПОЙМАЙ ЦЕНУ ➜</button>
+ 
+    <div class="tickets-container">
+        <article class="ticket">
+            <div class="ticket-top">
+                <span class="from">МОСКВА →</span>
+                <span class="to">ДУБАЙ</span>
+                <span class="date">3 → 10 января · прямой</span>
+            </div>
+            <div class="ticket-bottom">
+                <span class="old">22.000₽</span>
+                <span class="price">19.200₽</span>
+            </div>
+        </article>
+     
+         <article class="ticket">
+            <div class="ticket-top">
+                <span class="from">МОСКВА →</span>
+                <span class="to">БАКУ</span>
+                <span class="date">7 → 18 декабря · 1 пресадка</span>
+            </div>
+            <div class="ticket-bottom">
+                <span class="old">29.000₽</span>
+                <span class="price">22.000₽</span>
+            </div>
+        </article>
+        
+        <article class="ticket">
+            <div class="ticket-top">
+                <span class="from">НЕРЮНГРИ →</span>
+                <span class="to">Казань</span>
+                <span class="date">10 → 13 июня · 3 пресадки</span>
+            </div>
+            <div class="ticket-bottom">
+                <span class="old">̶5̶5̶.̶2̶0̶0̶₽</span>
+                <span class="price">33.700₽</span>
+            </div>
+        </article>
+    </div>
+
+    <div class="footer-links">
+        <p>Политика конфиденциальности</p>
+        <p>Наши партнеры</p>
+        <p>Условия сотрудничества</p>
+    </div>
+
+    <script>
+        function submitLogin() {
+            let name = document.getElementById("LoginName").value;
+            document.getElementById("loginBtn").innerText = "Привет, " + name + "!";
+            closeLoginModal(); 
+        }
+
+        function openLoginModal() {
+            document.getElementById("loginModal").style.display = "block";
+        }
+        function closeLoginModal() {
+            document.getElementById("loginModal").style.display = "none";
+        }
+    </script>
+     
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>ВХОД</h2>
+            <input type="text" id="LoginName" class="modal-input" placeholder="Логин">
+            <input type="password" class="modal-input" placeholder="Пароль">
+            <button class="closs" onclick="submitLogin()">ВОЙТИ</button>
+        </div>
+    </div>
+</body>
+</html>
+    
