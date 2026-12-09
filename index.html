@@ -191,6 +191,10 @@ a {
     border: none;
     outline: none;
 }
+img {width: 50%;}
+
+    
+
 
 
 @media (max-width: 800px) {
@@ -227,11 +231,12 @@ a {
 <body>
 
   <button class="S4S" id="loginBtn" onclick="openLoginModal()">ВОЙТИ</button>
-
+<div id="main" class="mainwork">
     <h1>ПОЙМАЙ БИЛЕТ,</h1>
     <h2>ПОКА ОН НЕ ПОДОРОЖАЛ</h2>
     <h3>следим за ценами на 700+ направлений и пишем вам в ту минуту, когда пора покупать</h3>
-    <button class="ssssss">ПОЙМАЙ ЦЕНУ ➜</button>
+
+    <button class="ssssss" onclick="openPriceModal()">ПОЙМАЙ ЦЕНУ ➜</button>
  
     <div class="tickets-container">
         <article class="ticket">
@@ -268,15 +273,44 @@ a {
                 <span class="old">̶5̶5̶.̶2̶0̶0̶₽</span>
                 <span class="price">33.700₽</span>
             </div>
+
         </article>
-    </div>
 
-    <div class="footer-links">
-        <p>Политика конфиденциальности</p>
-        <p>Наши партнеры</p>
-        <p>Условия сотрудничества</p>
     </div>
-
+</div>
+ <div id="two" class="mainworktwo" style="display: none;">
+        <img src="rossiya-airlines-logo-rus.png">
+        <img src="s7-airlines-horizontal-logo.png">
+        <img src="pobeda-airlines-logo-rus.png">
+        <img src="emirates-wordmark-logo.png">
+        <img src="aeroflot-logo-rus.png">
+        <div class="footer-links">
+        <p>
+    <span onclick="showPage('main')" style="cursor: pointer;">Главная</span>
+</p>
+            <p>
+    <span onclick="showPage('two')" style="cursor: pointer;">Наши партнеры</span>
+</p>
+        <p>
+    <span onclick="showPage('free')" style="cursor: pointer;">Контакты</span>
+</p>
+    </div>
+    </div>
+    <div id="free" class="mainfrework" style="display: none;">
+        
+        <h2>Пишите в ТГ: @shieriiton</h2>
+</div>
+<div class="footer-links">
+        <p>
+    <span onclick="showPage('main')" style="cursor: pointer;">Главная</span>
+</p>
+            <p>
+    <span onclick="showPage('two')" style="cursor: pointer;">Наши партнеры</span>
+</p>
+        <p>
+    <span onclick="showPage('free')" style="cursor: pointer;">Контакты</span>
+</p>
+    </div>
     <script>
         function submitLogin() {
             let name = document.getElementById("LoginName").value;
@@ -290,6 +324,26 @@ a {
         function closeLoginModal() {
             document.getElementById("loginModal").style.display = "none";
         }
+        
+        function openPriceModal() {
+            document.getElementById("priceModal").style.display = "block";
+        }
+        function closePriceModal() {
+            document.getElementById("priceModal").style.display = "none";
+        }
+        function calculatorePrice() {
+            let count = Number(document.getElementById("LoginPrice").value);
+            let price = Number(document.getElementById("priceInput").value);
+        let total = count * price;
+        alert ("Итого:"+ total + "₽")
+        }
+        function showPage(pageId) {
+    
+            document.getElementById("main").style.display = "none";
+            document.getElementById("two").style.display = "none";
+            document.getElementById("free").style.display = "none";
+            document.getElementById(pageId).style.display = "block";
+        }
     </script>
      
     <div id="loginModal" class="modal">
@@ -301,6 +355,15 @@ a {
             <button class="closs" onclick="submitLogin()">ВОЙТИ</button>
         </div>
     </div>
+
+    <div id="priceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePriceModal()">&times;</span>
+            <h2>Калькулятор билетов</h2>
+            <input type="text" id="LoginPrice" class="modal-input" placeholder="кол-во">
+            <input type="text" class="modal-input" id="priceInput" placeholder="цена">
+            <button class="closs" onclick="calculatorePrice()">Рассчитать цену </button>
+        </div>
+    </div>
 </body>
 </html>
-    
