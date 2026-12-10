@@ -190,8 +190,18 @@ a {
     padding: 4px;
     border: none;
     outline: none;
+    
+
 }
-img {width: 50%;}
+.calc {
+    font-size: 206% !important;
+}
+img {width: 40%;
+display: block;
+}
+.wrk {
+    margin: 92px
+}
 
     
 
@@ -298,8 +308,9 @@ img {width: 50%;}
     </div>
     <div id="free" class="mainfrework" style="display: none;">
         
-        <h2>Пишите в ТГ: @shieriiton</h2>
+        <h2 class="wrk">Пишите в ТГ: @shieriiton</h2>
 </div>
+       
 <div class="footer-links">
         <p>
     <span onclick="showPage('main')" style="cursor: pointer;">Главная</span>
@@ -335,7 +346,7 @@ img {width: 50%;}
             let count = Number(document.getElementById("LoginPrice").value);
             let price = Number(document.getElementById("priceInput").value);
         let total = count * price;
-        alert ("Итого:"+ total + "₽")
+        document.getElementById("result").innerText ="Итого:" + total + " ₽"
         }
         function showPage(pageId) {
     
@@ -359,10 +370,13 @@ img {width: 50%;}
     <div id="priceModal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closePriceModal()">&times;</span>
-            <h2>Калькулятор билетов</h2>
+            <h2 class="calc">Калькулятор билетов</h2>
             <input type="text" id="LoginPrice" class="modal-input" placeholder="кол-во">
             <input type="text" class="modal-input" id="priceInput" placeholder="цена">
             <button class="closs" onclick="calculatorePrice()">Рассчитать цену </button>
+            <div id="result">
+               
+            </div>
         </div>
     </div>
 </body>
