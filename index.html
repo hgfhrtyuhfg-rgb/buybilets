@@ -202,6 +202,12 @@ display: block;
 .wrk {
     margin: 92px
 }
+.pisyn {
+    color: #f72103;
+    font-weight: bold;
+    font-size: 22px;
+    margin-top: 10px;
+}
 
     
 
@@ -346,7 +352,7 @@ display: block;
             let count = Number(document.getElementById("LoginPrice").value);
             let price = Number(document.getElementById("priceInput").value);
         let total = count * price;
-        document.getElementById("result").innerText ="Итого:" + total + " ₽"
+        document.getElementById("result").innerText ="Итого: " + total + " ₽"
         }
         function showPage(pageId) {
     
@@ -374,7 +380,7 @@ display: block;
             <input type="text" id="LoginPrice" class="modal-input" placeholder="кол-во">
             <input type="text" class="modal-input" id="priceInput" placeholder="цена">
             <button class="closs" onclick="calculatorePrice()">Рассчитать цену </button>
-            <div id="result">
+            <div id="result" class="pisyn">
                
             </div>
         </div>
